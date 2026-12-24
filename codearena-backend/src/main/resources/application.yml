@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: codearena-backend
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 128KB
+      max-request-size: 256KB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+codearena:
+  security:
+    cookie-secure: ${COOKIE_SECURE:false}
+    auth-rate-limit-per-minute: ${AUTH_RATE_LIMIT_PER_MINUTE:30}
+    ai-rate-limit-per-minute: ${AI_RATE_LIMIT_PER_MINUTE:20}
+    jwt:
+      secret: ${JWT_SECRET:}
+      issuer: codearena
+      access-token-ttl-minutes: ${JWT_ACCESS_TTL_MINUTES:15}
+      refresh-token-ttl-days: ${JWT_REFRESH_TTL_DAYS:7}
+  bootstrap-admin:
+    enabled: false
+    username: ${CODEARENA_BOOTSTRAP_ADMIN_USERNAME:}
+    email: ${CODEARENA_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${CODEARENA_BOOTSTRAP_ADMIN_PASSWORD:}
+  seed:
+    enabled: ${CODEARENA_SEED_ENABLED:true}
+  ui:
+    auto-open-browser: ${CODEARENA_UI_AUTO_OPEN_BROWSER:true}
+  execution:
+    compile-timeout-ms: 10000
+    local-startup-buffer-ms: 1500
+    max-output-bytes: 65536
+    worker-core-threads: 2
+    worker-max-threads: 4
+    worker-queue-capacity: 32
+    rate-limit-per-minute: 10
+  ai:
+    provider: ${CODEARENA_AI_PROVIDER:gemini}
+    enabled: ${CODEARENA_AI_ENABLED:true}
+    connect-timeout-seconds: 5
+    request-timeout-seconds: ${CODEARENA_AI_REQUEST_TIMEOUT_SECONDS:60}
+    failure-rate-threshold: 50
+    minimum-number-of-calls: 3
+    wait-duration-open-seconds: 30
+    gemini:
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.8-flash}
+    openai:
+      base-url: ${OPENAI_COMPAT_BASE_URL:${CODEARENA_OPENAI_BASE_URL:}}
+      api-key: ${OPENAI_COMPAT_API_KEY:${CODEARENA_OPENAI_API_KEY:}}
+      model: ${OPENAI_COMPAT_MODEL:${CODEARENA_OPENAI_MODEL:}}

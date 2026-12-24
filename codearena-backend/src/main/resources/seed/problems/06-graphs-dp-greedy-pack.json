@@ -1,0 +1,157 @@
+{
+  "packName": "graphs-dp-greedy-pack",
+  "problems": [
+    {
+      "slug": "relay-jump-reachability",
+      "title": "Relay Jump Reachability",
+      "difficulty": "EASY",
+      "difficultyRating": 1000,
+      "topics": ["arrays", "two_pointers"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A chain of signal repeaters sits at indices `0` through `maxReach.length - 1`. From repeater `i`, a packet may forward up to `maxReach[i]` indices ahead.\n\nReturn `true` if a packet starting at repeater `0` can reach the final repeater, or `false` otherwise.",
+      "constraints": [
+        "1 <= maxReach.length <= 200000",
+        "0 <= maxReach[i] <= 200000"
+      ],
+      "starterCode": "class Solution {\n    public boolean canReachLast(int[] maxReach) {\n        return false;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(reader.readLine().trim());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        int[] maxReach = new int[n];\n        for (int i = 0; i < n; i++) {\n            maxReach[i] = Integer.parseInt(tokens.nextToken());\n        }\n        System.out.println(new Solution().canReachLast(maxReach));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5\n2 3 1 1 4\n", "expectedOutput": "true", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "5\n3 2 1 0 4\n", "expectedOutput": "false", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "4\n1 1 1 1\n", "expectedOutput": "true", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "3\n0 5 5\n", "expectedOutput": "false", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1\n0\n", "expectedOutput": "true", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "As you walk left to right across the repeaters, what single number summarizes the farthest index reachable from any repeater visited so far?" },
+        { "hintLevel": 2, "contentMd": "If you ever arrive at an index strictly greater than that farthest reachable index, can any earlier repeater still push you further?" },
+        { "hintLevel": 3, "contentMd": "Handle the single-repeater edge case `[0]`: starting at index `0` already puts you at the destination." },
+        { "hintLevel": 4, "contentMd": "Maintain `farthest = 0`. Loop `i` from `0` to `maxReach.length - 1`: if `i > farthest`, return `false`; update `farthest = Math.max(farthest, i + maxReach[i])`; if `farthest >= maxReach.length - 1`, return `true`. Return `true`." }
+      ]
+    },
+    {
+      "slug": "packet-dijkstra-latency",
+      "title": "Packet Dijkstra Latency",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["graphs", "heaps"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A directed service mesh contains `nodeCount` routers (`0..nodeCount-1`) and weighted links `[from, to, latency]` where every `latency >= 0`.\n\nReturn an array of length `nodeCount` giving the **minimum total latency** from `source` to every router, using `-1` for unreachable routers.",
+      "constraints": [
+        "1 <= nodeCount <= 100000",
+        "0 <= links.length <= 200000",
+        "0 <= latency <= 1000000"
+      ],
+      "starterCode": "class Solution {\n    public long[] shortestLatencies(int nodeCount, int source, int[][] links) {\n        return new long[nodeCount];\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer header = new StringTokenizer(reader.readLine());\n        int n = Integer.parseInt(header.nextToken());\n        int m = Integer.parseInt(header.nextToken());\n        int src = Integer.parseInt(header.nextToken());\n        int[][] links = new int[m][3];\n        for (int i = 0; i < m; i++) {\n            StringTokenizer edge = new StringTokenizer(reader.readLine());\n            links[i][0] = Integer.parseInt(edge.nextToken());\n            links[i][1] = Integer.parseInt(edge.nextToken());\n            links[i][2] = Integer.parseInt(edge.nextToken());\n        }\n        long[] dist = new Solution().shortestLatencies(n, src, links);\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < dist.length; i++) {\n            if (i > 0) out.append(' ');\n            out.append(dist[i]);\n        }\n        System.out.println(out);\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "4 5 0\n0 1 4\n0 2 1\n2 1 2\n1 3 5\n2 3 8\n", "expectedOutput": "0 3 1 8", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "3 1 0\n0 1 5\n", "expectedOutput": "0 5 -1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "5 6 0\n0 1 10\n0 2 3\n2 1 4\n1 3 2\n2 3 8\n3 4 1\n", "expectedOutput": "0 7 3 9 10", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "3 2 2\n0 1 2\n1 2 3\n", "expectedOutput": "-1 -1 0", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1 0 0\n", "expectedOutput": "0", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Because all link latencies are non-negative, once you settle the unvisited router with the smallest tentative distance, can a later path ever improve it?" },
+        { "hintLevel": 2, "contentMd": "Which data structure lets you always extract the smallest tentative `(distance, node)` pair efficiently on sparse directed graphs?" },
+        { "hintLevel": 3, "contentMd": "Skip stale entries popped from the heap whenever their recorded distance exceeds the current best `dist[node]`, and use sixty-four-bit distances." },
+        { "hintLevel": 4, "contentMd": "Initialize `dist` with `Long.MAX_VALUE`, set `dist[source] = 0`, and offer `{0L, source}` into a min-`PriorityQueue<long[]>`. While non-empty, pop `{d, u}`, skip if `d != dist[u]`, and relax outgoing edges `(u -> v, w)`. Convert remaining `Long.MAX_VALUE` entries to `-1`." }
+      ]
+    },
+    {
+      "slug": "deployment-min-tokens",
+      "title": "Deployment Min Tokens",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["dynamic_programming"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A deployment gateway bills exact capacity units using reusable integer token denominations in `tokens` (unlimited copies of each). Return the **minimum number of tokens** required to sum to `amount`, or `-1` if exact payment is impossible.",
+      "constraints": [
+        "1 <= tokens.length <= 20",
+        "1 <= tokens[i] <= 100000",
+        "0 <= amount <= 20000"
+      ],
+      "starterCode": "class Solution {\n    public int minTokenCount(int[] tokens, int amount) {\n        return -1;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer header = new StringTokenizer(reader.readLine());\n        int n = Integer.parseInt(header.nextToken());\n        int amount = Integer.parseInt(header.nextToken());\n        StringTokenizer tok = new StringTokenizer(reader.readLine());\n        int[] tokens = new int[n];\n        for (int i = 0; i < n; i++) {\n            tokens[i] = Integer.parseInt(tok.nextToken());\n        }\n        System.out.println(new Solution().minTokenCount(tokens, amount));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "3 6\n1 3 4\n", "expectedOutput": "2", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "1 3\n2\n", "expectedOutput": "-1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "3 18\n1 5 10\n", "expectedOutput": "5", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "3 14\n2 5 10\n", "expectedOutput": "3", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1 0\n5\n", "expectedOutput": "0", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Test the sample `[1, 3, 4]` with target `6`: why does greedily choosing the largest token `4` first fail to give the fewest tokens?" },
+        { "hintLevel": 2, "contentMd": "Define `dp[s]` as the fewest tokens needed to form exact sum `s`. How does `dp[s]` relate to `dp[s - token]` across all denominations?" },
+        { "hintLevel": 3, "contentMd": "Initialize unreachable states to a safe sentinel like `amount + 1` (never `Integer.MAX_VALUE` if adding `1` could overflow) and remember `dp[0] = 0`." },
+        { "hintLevel": 4, "contentMd": "Create `int[] dp = new int[amount + 1]` filled with `amount + 1`, setting `dp[0] = 0`. For each sum `s` from `1` to `amount` and each `t` in `tokens`, if `t <= s`, set `dp[s] = Math.min(dp[s], dp[s - t] + 1)`. Return `dp[amount] > amount ? -1 : dp[amount]`." }
+      ]
+    },
+    {
+      "slug": "schema-edit-distance",
+      "title": "Schema Edit Distance",
+      "difficulty": "HARD",
+      "difficultyRating": 1800,
+      "topics": ["dynamic_programming", "strings"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A schema migration tool converts identifier string `source` into `target` using three single-character operations: **insert**, **delete**, or **replace**.\n\nReturn the **minimum number of operations** required to transform `source` into `target`.",
+      "constraints": [
+        "0 <= source.length(), target.length() <= 1000",
+        "Strings contain lowercase English letters a-z"
+      ],
+      "starterCode": "class Solution {\n    public int minEditOperations(String source, String target) {\n        return 0;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int lenA = Integer.parseInt(reader.readLine().trim());\n        String a = lenA == 0 ? \"\" : reader.readLine().trim();\n        int lenB = Integer.parseInt(reader.readLine().trim());\n        String b = lenB == 0 ? \"\" : reader.readLine().trim();\n        System.out.println(new Solution().minEditOperations(a, b));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5\ndelta\n4\nbeta\n", "expectedOutput": "2", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4\nnode\n4\ncode\n", "expectedOutput": "1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "4\nport\n5\nports\n", "expectedOutput": "1", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "4\nsync\n4\nsync\n", "expectedOutput": "0", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "0\n3\nabc\n", "expectedOutput": "3", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Focus on prefixes: let `dp[i][j]` represent the minimum edits to turn the first `i` characters of `source` into the first `j` characters of `target`. What are the base cases when `i == 0` or `j == 0`?" },
+        { "hintLevel": 2, "contentMd": "If the final characters of both prefixes match, does transforming them require any extra operation beyond `dp[i - 1][j - 1]`?" },
+        { "hintLevel": 3, "contentMd": "When the characters differ, map each of the three allowed edits (insert, delete, replace) to its exact neighboring table cell." },
+        { "hintLevel": 4, "contentMd": "Fill an `(m + 1) x (n + 1)` table with `dp[i][0] = i` and `dp[0][j] = j`. For each `(i, j)`: if chars match, `dp[i][j] = dp[i - 1][j - 1]`; else `1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])`. Return `dp[m][n]`." }
+      ]
+    },
+    {
+      "slug": "release-lis-chain",
+      "title": "Release LIS Chain",
+      "difficulty": "HARD",
+      "difficultyRating": 1800,
+      "topics": ["dynamic_programming", "binary_search"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A release log lists integer build scores in chronological order inside `scores`. Return the length of the **longest strictly increasing subsequence** (preserving order, not necessarily contiguous).",
+      "constraints": [
+        "1 <= scores.length <= 200000",
+        "-1000000000 <= scores[i] <= 1000000000"
+      ],
+      "starterCode": "class Solution {\n    public int longestIncreasingChain(int[] scores) {\n        return 0;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(reader.readLine().trim());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        int[] scores = new int[n];\n        for (int i = 0; i < n; i++) {\n            scores[i] = Integer.parseInt(tokens.nextToken());\n        }\n        System.out.println(new Solution().longestIncreasingChain(scores));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "8\n14 7 11 8 12 5 19 15\n", "expectedOutput": "4", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "5\n9 7 5 3 1\n", "expectedOutput": "1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "5\n2 4 6 8 10\n", "expectedOutput": "5", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "4\n5 5 5 5\n", "expectedOutput": "1", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1\n42\n", "expectedOutput": "1", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Classic quadratic DP times out at 200,000 scores. For each subsequence length `L`, which ending value is strictly better to remember: a larger tail or the smallest possible tail?" },
+        { "hintLevel": 2, "contentMd": "Keep an array `tails` where `tails[k]` holds the minimum ending value of any strictly increasing subsequence of length `k + 1`. Why is `tails` guaranteed to remain sorted?" },
+        { "hintLevel": 3, "contentMd": "Because the subsequence must be **strictly** increasing, should an equal value extend the sequence or replace the existing equal entry in `tails`?" },
+        { "hintLevel": 4, "contentMd": "Maintain `int[] tails = new int[scores.length]` and `size = 0`. For each `x`, binary search the lower bound (first index where `tails[idx] >= x`) in `[0, size)`. Set `tails[idx] = x`, and increment `size` when `idx == size`. Return `size`." }
+      ]
+    }
+  ]
+}

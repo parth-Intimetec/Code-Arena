@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+codearena:
+  database:
+    mode: mysql-local
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+  bootstrap-admin:
+    enabled: ${CODEARENA_BOOTSTRAP_ADMIN_ENABLED:false}
+    username: ${CODEARENA_BOOTSTRAP_ADMIN_USERNAME:}
+    email: ${CODEARENA_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${CODEARENA_BOOTSTRAP_ADMIN_PASSWORD:}
+  seed:
+    enabled: ${CODEARENA_SEED_ENABLED:true}

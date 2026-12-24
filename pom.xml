@@ -18,6 +18,7 @@
         <module>codearena-execution</module>
         <module>codearena-analysis</module>
         <module>codearena-ai</module>
+        <module>codearena-backend</module>
     </modules>
 
     <properties>

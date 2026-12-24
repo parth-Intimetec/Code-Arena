@@ -1,0 +1,126 @@
+{
+  "packName": "structures-and-search-pack",
+  "problems": [
+    {
+      "slug": "ci-runner-bandwidth",
+      "title": "CI Runner Bandwidth",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["binary_search", "arrays"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A continuous integration pipeline executes ordered build jobs with durations `durations[0..N-1]`. Split the jobs into **at most `maxStages` contiguous stages** (preserving order). Each stage's duration is the sum of its jobs.\n\nReturn the **minimum possible duration of the longest stage** across all valid partitions.",
+      "constraints": [
+        "1 <= maxStages <= durations.length <= 200000",
+        "1 <= durations[i] <= 1000000000"
+      ],
+      "starterCode": "class Solution {\n    public long minMaxStageDuration(long[] durations, int maxStages) {\n        return 0L;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer header = new StringTokenizer(reader.readLine());\n        int n = Integer.parseInt(header.nextToken());\n        int k = Integer.parseInt(header.nextToken());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        long[] durations = new long[n];\n        for (int i = 0; i < n; i++) {\n            durations[i] = Long.parseLong(tokens.nextToken());\n        }\n        System.out.println(new Solution().minMaxStageDuration(durations, k));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5 3\n7 2 5 10 8\n", "expectedOutput": "14", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4 2\n4 6 5 7\n", "expectedOutput": "12", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "5 1\n3 5 2 6 4\n", "expectedOutput": "20", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "4 4\n9 1 4 7\n", "expectedOutput": "9", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "3 3\n5 5 5\n", "expectedOutput": "5", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Flip the question around: if someone proposed a stage cap `C`, could you greedily check in one linear pass whether `maxStages` stages are enough?" },
+        { "hintLevel": 2, "contentMd": "Notice monotonicity: if cap `C` is feasible, every cap larger than `C` is also feasible. What are the tightest natural lower and upper bounds for `C`?" },
+        { "hintLevel": 3, "contentMd": "Use sixty-four-bit integers for the bounds and running sums so large job durations never overflow thirty-two-bit arithmetic." },
+        { "hintLevel": 4, "contentMd": "Set `low = max(durations)` and `high = sum(durations)`. Binary search `mid`: greedily pack consecutive jobs into the current stage, opening a new stage whenever adding `d` exceeds `mid`. If `stages <= maxStages`, set `high = mid`; else set `low = mid + 1`. Return `low`." }
+      ]
+    },
+    {
+      "slug": "threshold-sensor-lookup",
+      "title": "Threshold Sensor Lookup",
+      "difficulty": "EASY",
+      "difficultyRating": 1000,
+      "topics": ["binary_search", "arrays"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A telemetry calibration table stores non-decreasing integer trigger thresholds. For each measured sensor reading `x` in `queries`, return the **smallest threshold value greater than or equal to `x`**, or `-1` if none exists.",
+      "constraints": [
+        "1 <= thresholds.length, queries.length <= 200000",
+        "-1000000000 <= thresholds[i], queries[j] <= 1000000000"
+      ],
+      "starterCode": "class Solution {\n    public int[] lookupThresholds(int[] thresholds, int[] queries) {\n        return new int[queries.length];\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer header = new StringTokenizer(reader.readLine());\n        int n = Integer.parseInt(header.nextToken());\n        int q = Integer.parseInt(header.nextToken());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        int[] thresholds = new int[n];\n        for (int i = 0; i < n; i++) {\n            thresholds[i] = Integer.parseInt(tokens.nextToken());\n        }\n        int[] queries = new int[q];\n        for (int i = 0; i < q; i++) {\n            queries[i] = Integer.parseInt(reader.readLine().trim());\n        }\n        int[] answers = new Solution().lookupThresholds(thresholds, queries);\n        StringBuilder out = new StringBuilder();\n        for (int ans : answers) {\n            out.append(ans).append('\\n');\n        }\n        System.out.print(out);\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5 4\n10 20 35 50 80\n15\n50\n81\n5\n", "expectedOutput": "20\n50\n-1\n10", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4 3\n2 4 6 8\n2\n7\n9\n", "expectedOutput": "2\n8\n-1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "5 3\n-10 -5 0 5 10\n-11\n-1\n10\n", "expectedOutput": "-10\n0\n10", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "3 2\n100 100 100\n100\n101\n", "expectedOutput": "100\n-1", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1 3\n42\n41\n42\n43\n", "expectedOutput": "42\n42\n-1", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Because the thresholds are already sorted, scanning linearly for every query repeats work. How can you halve the remaining search range on each comparison?" },
+        { "hintLevel": 2, "contentMd": "Keep a half-open range `[low, high)` where `high` starts at `thresholds.length`. When `thresholds[mid] >= x`, which half could still hold an even earlier qualifying threshold?" },
+        { "hintLevel": 3, "contentMd": "After the loop terminates at `low == high`, how do you distinguish between a valid match and a query larger than every element?" },
+        { "hintLevel": 4, "contentMd": "For each query `x`, run lower-bound binary search: `low = 0, high = thresholds.length`; while `low < high`, set `mid = low + (high - low) / 2`; if `thresholds[mid] >= x`, `high = mid`, else `low = mid + 1`. Record `low == thresholds.length ? -1 : thresholds[low]`." }
+      ]
+    },
+    {
+      "slug": "org-tree-max-signal",
+      "title": "Org Tree Max Signal",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["trees"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "An internal broadcast relay is organized as a **rooted tree** of `nodeCount` nodes numbered `0` through `nodeCount - 1` with root `0`. Node `i` introduces processing delay `delays[i]`, and `edges` holds directed `[parent, child]` pairs.\n\nReturn the **maximum cumulative delay** along any path from root `0` down to a leaf node.",
+      "constraints": [
+        "1 <= nodeCount <= 200000",
+        "0 <= delays[i] <= 1000000000"
+      ],
+      "starterCode": "class Solution {\n    public long maxRootToLeafDelay(int nodeCount, long[] delays, int[][] edges) {\n        return 0L;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int nodeCount = Integer.parseInt(reader.readLine().trim());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        long[] delays = new long[nodeCount];\n        for (int i = 0; i < nodeCount; i++) {\n            delays[i] = Long.parseLong(tokens.nextToken());\n        }\n        int[][] edges = new int[nodeCount - 1][2];\n        for (int i = 0; i < nodeCount - 1; i++) {\n            StringTokenizer edge = new StringTokenizer(reader.readLine());\n            edges[i][0] = Integer.parseInt(edge.nextToken());\n            edges[i][1] = Integer.parseInt(edge.nextToken());\n        }\n        System.out.println(new Solution().maxRootToLeafDelay(nodeCount, delays, edges));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5\n4 3 7 2 5\n0 1\n0 2\n1 3\n1 4\n", "expectedOutput": "12", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4\n10 5 2 8\n0 1\n1 2\n2 3\n", "expectedOutput": "25", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "6\n1 2 3 4 5 6\n0 1\n0 2\n2 3\n2 4\n4 5\n", "expectedOutput": "15", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "3\n5 1 2\n0 1\n0 2\n", "expectedOutput": "7", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1\n42\n", "expectedOutput": "42", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "If you already knew the cumulative delay arriving at node `u`, what is the cumulative delay at each direct child `v`?" },
+        { "hintLevel": 2, "contentMd": "Why might a deeply skewed chain of 200,000 nodes risk a stack overflow if you use naive recursion?" },
+        { "hintLevel": 3, "contentMd": "How can an explicit iterative traversal carry `(node, cumulativeDelay)` safely while updating the global maximum whenever a node has zero children?" },
+        { "hintLevel": 4, "contentMd": "Build an adjacency list of children, then use an iterative stack or queue seeded with root `0` and `sum[0] = delays[0]`. Pop `u`: if it has no children, update `maxDelay = Math.max(maxDelay, sum[u])`; else push each child `v` with `sum[v] = sum[u] + delays[v]`." }
+      ]
+    },
+    {
+      "slug": "incident-triage-queue",
+      "title": "Incident Triage Queue",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["heaps"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "An on-call operations router processes a list of string commands:\n- `ADD <severity> <ticketId>`: enqueue a new incident ticket.\n- `DISPATCH`: dequeue and record the `ticketId` with the **highest `severity`** (breaking ties by **smallest `ticketId`**), or `EMPTY` if the queue is empty.\n\nReturn an array containing the output of every `DISPATCH` command in order.",
+      "constraints": [
+        "1 <= commands.length <= 200000",
+        "1 <= severity <= 1000000",
+        "1 <= ticketId <= 1000000000"
+      ],
+      "starterCode": "import java.util.List;\n\nclass Solution {\n    public List<String> processIncidents(String[] commands) {\n        return List.of();\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int q = Integer.parseInt(reader.readLine().trim());\n        String[] commands = new String[q];\n        for (int i = 0; i < q; i++) {\n            commands[i] = reader.readLine().trim();\n        }\n        List<String> results = new Solution().processIncidents(commands);\n        StringBuilder out = new StringBuilder();\n        for (String line : results) {\n            out.append(line).append('\\n');\n        }\n        System.out.print(out);\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "6\nADD 5 101\nADD 8 205\nADD 8 102\nDISPATCH\nDISPATCH\nDISPATCH\n", "expectedOutput": "102\n205\n101", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4\nDISPATCH\nADD 3 9\nDISPATCH\nDISPATCH\n", "expectedOutput": "EMPTY\n9\nEMPTY", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "6\nADD 10 50\nADD 10 10\nADD 10 30\nDISPATCH\nADD 12 99\nDISPATCH\n", "expectedOutput": "10\n99", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "5\nADD 4 7\nADD 6 2\nDISPATCH\nADD 6 8\nDISPATCH\n", "expectedOutput": "2\n8", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "2\nADD 1 1\nDISPATCH\n", "expectedOutput": "1", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Why does re-sorting a list on every dispatch become too slow when `commands` reaches 200,000 interleaved additions and dispatches?" },
+        { "hintLevel": 2, "contentMd": "Which data structure supports both inserting a new prioritized item and removing the top-priority item in logarithmic time?" },
+        { "hintLevel": 3, "contentMd": "Double-check your comparator ordering: severity must be ordered descending while ticket ID must be ordered ascending. Avoid subtraction overflow when comparing large IDs." },
+        { "hintLevel": 4, "contentMd": "Maintain a `PriorityQueue<int[]>` ordered by `int c = Integer.compare(b[0], a[0]); return c != 0 ? c : Integer.compare(a[1], b[1]);`. On `ADD`, offer `{severity, ticketId}`. On `DISPATCH`, poll and append the ticket ID string or `\"EMPTY\"`." }
+      ]
+    }
+  ]
+}

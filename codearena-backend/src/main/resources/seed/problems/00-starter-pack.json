@@ -1,0 +1,98 @@
+{
+  "packName": "starter-pack",
+  "problems": [
+    {
+      "slug": "warehouse-crate-pair",
+      "title": "Warehouse Crate Pair",
+      "difficulty": "EASY",
+      "difficultyRating": 1000,
+      "topics": ["arrays", "hashmap"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A fulfillment center loading bay tracks `N` crates lined up in dock slots numbered `0` through `N - 1`. Each crate carries an integer weight `weights[i]` (negative values represent counterweight calibration blocks).\n\nBefore sealing a shipping container, return **two distinct dock slots** `[i, j]` (`0 <= i < j < N`) whose combined weight equals `target`. If multiple valid pairs exist, return the pair with the **smallest closing index `j`**; if still tied on `j`, return the pair with the **smallest opening index `i`**.\n\nIf no such pair exists, return `[-1, -1]`.",
+      "constraints": [
+        "2 <= weights.length <= 200000",
+        "-1000000000 <= weights[i] <= 1000000000",
+        "-2000000000 <= target <= 2000000000"
+      ],
+      "starterCode": "class Solution {\n    public int[] findCratePair(long[] weights, long target) {\n        return new int[]{-1, -1};\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer header = new StringTokenizer(reader.readLine());\n        int n = Integer.parseInt(header.nextToken());\n        long target = Long.parseLong(header.nextToken());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        long[] weights = new long[n];\n        for (int i = 0; i < n; i++) {\n            weights[i] = Long.parseLong(tokens.nextToken());\n        }\n        int[] ans = new Solution().findCratePair(weights, target);\n        System.out.println(ans[0] + \" \" + ans[1]);\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5 140\n35 90 50 75 65\n", "expectedOutput": "1 2", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4 200\n40 60 110 85\n", "expectedOutput": "-1 -1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "6 0\n-45 18 72 45 -18 9\n", "expectedOutput": "0 3", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "5 100\n50 10 50 90 40\n", "expectedOutput": "0 2", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "2 1000000000\n500000000 500000000\n", "expectedOutput": "0 1", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Clarify the tie-breaking rule before thinking about speed: when you reach dock slot `j`, which earlier slots qualify as partners, and why does stopping at the very first qualifying `j` automatically honor the smallest closing index requirement?" },
+        { "hintLevel": 2, "contentMd": "Suppose you already know the weight at the current dock slot `j`. What exact complementary weight must exist among the slots you have already inspected? Could a direct lookup structure replace scanning all earlier slots from scratch?" },
+        { "hintLevel": 3, "contentMd": "Think about duplicate weights: if the same earlier weight appeared at two different slots, which slot index should you keep to satisfy the secondary tie-breaker? Also check whether subtracting a negative counterweight from the target could overflow a thirty-two-bit signed integer." },
+        { "hintLevel": 4, "contentMd": "Walk the manifest once from left to right using sixty-four-bit integers. Keep a map from crate weight to the earliest dock index seen so far. At each slot `j`, compute `needed = target - weights[j]`: if `needed` is already stored, return `{map.get(needed), j}` immediately. Otherwise, record `weights[j] -> j` only if not already present." }
+      ]
+    },
+    {
+      "slug": "telemetry-unique-burst",
+      "title": "Telemetry Unique Burst",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["strings", "sliding_window"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "An industrial IoT gateway captures a stream of printable ASCII event symbols from a production line. Return the length of the longest **contiguous burst** inside `stream` in which **every event symbol appears at most once**.\n\nIf `stream` is empty, return `0`.",
+      "constraints": [
+        "0 <= stream.length() <= 250000",
+        "Each character in stream is a printable ASCII character without spaces"
+      ],
+      "starterCode": "class Solution {\n    public int longestUniqueBurst(String stream) {\n        return 0;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int length = Integer.parseInt(reader.readLine().trim());\n        String stream = length == 0 ? \"\" : reader.readLine().trim();\n        System.out.println(new Solution().longestUniqueBurst(stream));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "9\nA7B9A7C2D\n", "expectedOutput": "7", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "6\nZZZZZZ\n", "expectedOutput": "1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "10\nK1M2K3M4K5\n", "expectedOutput": "5", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "8\nQ9R8S7T6\n", "expectedOutput": "8", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "0\n", "expectedOutput": "0", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Imagine inspecting every possible starting position and extending rightward until a duplicate symbol appears. How much repeated work happens when two overlapping bursts share almost the same interior symbols?" },
+        { "hintLevel": 2, "contentMd": "Maintain an active contiguous window bounded by a left edge and a right edge. When advancing the right edge introduces a symbol that is already inside the window, where is the farthest left edge that remains duplicate-free?" },
+        { "hintLevel": 3, "contentMd": "Watch out for stale history: if you store the most recent index where each symbol occurred, what happens when that previous occurrence lies strictly to the left of your current left boundary? Should your left boundary ever move backward?" },
+        { "hintLevel": 4, "contentMd": "Handle an empty string by returning `0`. Otherwise, track the latest seen index for each ASCII code in a fixed array initialized to `-1`, and maintain `windowStart = 0`. For each index `right`, if `lastSeen[ch] >= windowStart`, advance `windowStart` to `lastSeen[ch] + 1`. Update `lastSeen[ch] = right` and record the maximum `right - windowStart + 1`." }
+      ]
+    },
+    {
+      "slug": "datacenter-rack-hops",
+      "title": "Datacenter Rack Hops",
+      "difficulty": "HARD",
+      "difficultyRating": 1800,
+      "topics": ["graphs", "dynamic_programming"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A cloud datacenter connects `rackCount` server racks (indexed `0` to `rackCount - 1`) using **bidirectional** optical fiber links. Each entry in `links` is `[u, v, w]` representing a link between `u` and `v` with non-negative latency `w`.\n\nNo packet may originate from, pass through, or terminate at any rack where `offline[i]` is `true`. Hardware routing limits allow at most `maxHops` fiber hops from `source` to `target`.\n\nReturn the **minimum total latency** to deliver a packet from `source` to `target`, or `-1` if unreachable.",
+      "constraints": [
+        "1 <= rackCount <= 500",
+        "0 <= links.length <= 10000",
+        "0 <= maxHops <= 500",
+        "0 <= w <= 1000000"
+      ],
+      "starterCode": "class Solution {\n    public long minRackLatency(\n            int rackCount, int maxHops, int source, int target, boolean[] offline, int[][] links) {\n        return -1L;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer header = new StringTokenizer(reader.readLine());\n        int rackCount = Integer.parseInt(header.nextToken());\n        int linkCount = Integer.parseInt(header.nextToken());\n        int maxHops = Integer.parseInt(header.nextToken());\n        int source = Integer.parseInt(header.nextToken());\n        int target = Integer.parseInt(header.nextToken());\n        StringTokenizer offTok = new StringTokenizer(reader.readLine());\n        int offCount = Integer.parseInt(offTok.nextToken());\n        boolean[] offline = new boolean[rackCount];\n        for (int i = 0; i < offCount; i++) {\n            offline[Integer.parseInt(offTok.nextToken())] = true;\n        }\n        int[][] links = new int[linkCount][3];\n        for (int i = 0; i < linkCount; i++) {\n            StringTokenizer edge = new StringTokenizer(reader.readLine());\n            links[i][0] = Integer.parseInt(edge.nextToken());\n            links[i][1] = Integer.parseInt(edge.nextToken());\n            links[i][2] = Integer.parseInt(edge.nextToken());\n        }\n        System.out.println(new Solution().minRackLatency(rackCount, maxHops, source, target, offline, links));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5 6 2 0 4\n1 2\n0 1 10\n1 4 25\n0 2 5\n2 4 5\n0 3 40\n3 4 10\n", "expectedOutput": "35", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4 3 1 0 3\n0\n0 1 5\n1 2 5\n2 3 5\n", "expectedOutput": "-1", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "5 6 2 0 4\n0\n0 1 10\n1 2 10\n2 4 10\n0 3 25\n3 4 20\n0 4 60\n", "expectedOutput": "45", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "4 4 3 0 3\n1 1\n0 1 1\n1 3 1\n0 2 12\n2 3 15\n", "expectedOutput": "27", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "3 2 2 0 2\n1 2\n0 1 4\n1 2 4\n", "expectedOutput": "-1", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Why does standard single-cost greedy shortest path selection fail here? Think about a rack that can be reached quickly at high latency in fewer hops versus cheaply at higher hop count that later runs out of hop budget." },
+        { "hintLevel": 2, "contentMd": "What happens if you check offline status up front for both endpoints before doing any routing work? After discarding links that touch an offline rack, how can the problem be framed in terms of discrete hop layers?" },
+        { "hintLevel": 3, "contentMd": "If you relax edges layer by layer up to the hop cap, why must each new hop layer read exclusively from the previous layer's frozen snapshot rather than mutating distances in place during the same pass?" },
+        { "hintLevel": 4, "contentMd": "First verify neither `source` nor `target` is offline (otherwise return `-1`). Maintain a `prev` distance array initialized to infinity with `prev[source] = 0`, using `long` values. Repeat `maxHops` times: copy `prev` into `next`, then for every bidirectional link `(u, v, w)` avoiding offline racks, relax both directions reading from `prev` and writing into `next`. Swap `prev = next` and return `prev[target]` or `-1`." }
+      ]
+    }
+  ]
+}
