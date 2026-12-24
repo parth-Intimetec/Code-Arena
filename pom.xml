@@ -12,13 +12,15 @@
     <name>CodeArena Parent</name>
     <description>Local-first Java Competitive Coding and Intelligent Guided Learning Platform</description>
 
-   <modules>
+    <modules>
         <module>codearena-contracts</module>
         <module>codearena-domain</module>
         <module>codearena-execution</module>
         <module>codearena-analysis</module>
         <module>codearena-ai</module>
+        <module>codearena-web</module>
         <module>codearena-backend</module>
+        <module>codearena-cli</module>
     </modules>
 
     <properties>
