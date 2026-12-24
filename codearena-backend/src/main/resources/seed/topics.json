@@ -1,0 +1,52 @@
+[
+  {
+    "code": "arrays",
+    "name": "Arrays",
+    "description": "Contiguous indexed sequences, prefix computations, and in-place transformations."
+  },
+  {
+    "code": "hashmap",
+    "name": "Hash Maps & Sets",
+    "description": "Constant-time lookup tables, frequency counting, and deduplication patterns."
+  },
+  {
+    "code": "strings",
+    "name": "Strings",
+    "description": "Character sequence scanning, parsing, and rolling comparisons."
+  },
+  {
+    "code": "sliding_window",
+    "name": "Sliding Window",
+    "description": "Dynamic contiguous intervals maintained incrementally with boundary pointers."
+  },
+  {
+    "code": "two_pointers",
+    "name": "Two Pointers",
+    "description": "Coordinated dual-index traversal across ordered or partitioned sequences."
+  },
+  {
+    "code": "binary_search",
+    "name": "Binary Search",
+    "description": "Logarithmic narrowing over monotonic arrays or candidate answer spaces."
+  },
+  {
+    "code": "trees",
+    "name": "Trees",
+    "description": "Hierarchical node structures, recursive traversals, and ancestor queries."
+  },
+  {
+    "code": "graphs",
+    "name": "Graphs & Shortest Paths",
+    "description": "Networks of vertices and edges, connectivity checks, and constrained routing."
+  },
+  {
+    "code": "dynamic_programming",
+    "name": "Dynamic Programming",
+    "description": "Decomposing overlapping subproblems via memoized or bottom-up state tables."
+  },
+  {
+    "code": "heaps",
+    "name": "Heaps & Priority Queues",
+    "description": "Maintaining extreme elements efficiently across streaming updates."
+  }
+]

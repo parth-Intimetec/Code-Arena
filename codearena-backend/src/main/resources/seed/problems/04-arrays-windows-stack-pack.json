@@ -1,0 +1,157 @@
+{
+  "packName": "arrays-windows-stack-pack",
+  "problems": [
+    {
+      "slug": "config-bracket-audit",
+      "title": "Config Bracket Audit",
+      "difficulty": "EASY",
+      "difficultyRating": 1000,
+      "topics": ["strings", "hashmap"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A deployment validator extracts all grouping delimiters `(`, `)`, `{`, `}`, `[`, and `]` from a configuration template into `delimiters`.\n\nReturn `true` if every opening delimiter is closed by the matching type in strict last-opened, first-closed order, or `false` otherwise.",
+      "constraints": [
+        "1 <= delimiters.length() <= 200000",
+        "delimiters contains only characters from ()[]{}"
+      ],
+      "starterCode": "class Solution {\n    public boolean isValidConfig(String delimiters) {\n        return false;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        String input = reader.readLine().trim();\n        System.out.println(new Solution().isValidConfig(input));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "{[()()]}\n", "expectedOutput": "true", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "([)]\n", "expectedOutput": "false", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "((({})))[]\n", "expectedOutput": "true", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "{[\n", "expectedOutput": "false", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "]\n", "expectedOutput": "false", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "When you encounter a closing delimiter, which unmatched opening delimiter must it match?" },
+        { "hintLevel": 2, "contentMd": "Which linear structure lets you inspect and remove the most recently pushed opening delimiter in constant time?" },
+        { "hintLevel": 3, "contentMd": "Remember two failure cases: seeing a closing delimiter when nothing is open, and finishing the scan with unclosed openers left behind." },
+        { "hintLevel": 4, "contentMd": "Use an `ArrayDeque<Character>` stack. Push opening delimiters; on a closing delimiter, return `false` if the stack is empty or the popped char does not match the closing partner. After scanning all characters, return `stack.isEmpty()`." }
+      ]
+    },
+    {
+      "slug": "sensor-majority-reading",
+      "title": "Sensor Majority Reading",
+      "difficulty": "EASY",
+      "difficultyRating": 1000,
+      "topics": ["arrays", "hashmap"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A redundant voting cluster collects integer readings from multiple sensors in `readings`. One calibration value is guaranteed to appear **strictly more than `readings.length / 2` times**.\n\nReturn that majority reading.",
+      "constraints": [
+        "1 <= readings.length <= 200000",
+        "-1000000000 <= readings[i] <= 1000000000",
+        "A strict majority value is guaranteed to exist"
+      ],
+      "starterCode": "class Solution {\n    public int findMajorityReading(int[] readings) {\n        return 0;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(reader.readLine().trim());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        int[] readings = new int[n];\n        for (int i = 0; i < n; i++) {\n            readings[i] = Integer.parseInt(tokens.nextToken());\n        }\n        System.out.println(new Solution().findMajorityReading(readings));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5\n7 3 7 7 2\n", "expectedOutput": "7", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "5\n4 4 9 4 9\n", "expectedOutput": "4", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "7\n12 5 12 12 5 12 5\n", "expectedOutput": "12", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "5\n-8 -8 -8 1 2\n", "expectedOutput": "-8", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1\n99\n", "expectedOutput": "99", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "A frequency map solves this in linear time, but can you exploit the strict majority guarantee to eliminate extra memory entirely?" },
+        { "hintLevel": 2, "contentMd": "If you cancel out pairs of **distinct** readings one against another, which value can never be completely eliminated?" },
+        { "hintLevel": 3, "contentMd": "Track a single candidate and a balance counter. When the counter reaches zero, which value becomes the new candidate?" },
+        { "hintLevel": 4, "contentMd": "Maintain `candidate = 0` and `count = 0`. For each value `v`: if `count == 0`, set `candidate = v`; then update `count += (v == candidate ? 1 : -1)`. Return `candidate`." }
+      ]
+    },
+    {
+      "slug": "maintenance-window-merge",
+      "title": "Maintenance Window Merge",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["arrays", "two_pointers"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "Multiple teams submit inclusive maintenance windows `[start, end]` inside `windows`. Merge every pair of **overlapping or touching** windows (so `[5, 7]` and `[7, 11]` merge into `[5, 11]`) and return the merged list sorted by start time.",
+      "constraints": [
+        "1 <= windows.length <= 100000",
+        "0 <= windows[i][0] <= windows[i][1] <= 1000000000"
+      ],
+      "starterCode": "class Solution {\n    public int[][] mergeWindows(int[][] windows) {\n        return new int[0][0];\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(reader.readLine().trim());\n        int[][] windows = new int[n][2];\n        for (int i = 0; i < n; i++) {\n            StringTokenizer tok = new StringTokenizer(reader.readLine());\n            windows[i][0] = Integer.parseInt(tok.nextToken());\n            windows[i][1] = Integer.parseInt(tok.nextToken());\n        }\n        int[][] merged = new Solution().mergeWindows(windows);\n        StringBuilder out = new StringBuilder();\n        for (int[] w : merged) {\n            out.append(w[0]).append(' ').append(w[1]).append('\\n');\n        }\n        System.out.print(out);\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "4\n2 6\n1 3\n8 10\n15 18\n", "expectedOutput": "1 6\n8 10\n15 18", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "2\n5 7\n7 11\n", "expectedOutput": "5 11", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "3\n1 10\n2 4\n5 8\n", "expectedOutput": "1 10", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "3\n9 12\n1 3\n4 6\n", "expectedOutput": "1 3\n4 6\n9 12", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1\n0 0\n", "expectedOutput": "0 0", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Why is checking overlap straightforward once all windows are ordered chronologically by their starting time?" },
+        { "hintLevel": 2, "contentMd": "After sorting, compare the next window's start time against the end time of the last merged window. What defines overlap or touching?" },
+        { "hintLevel": 3, "contentMd": "Watch out for nested intervals such as `[1, 10]` followed by `[2, 4]`: should the merged end become `4` or stay `10`?" },
+        { "hintLevel": 4, "contentMd": "Sort `windows` by `Integer.compare(a[0], b[0])`. Maintain a list of merged pairs. For each `[s, e]`, if the list is empty or `last[1] < s`, append `{s, e}`; otherwise update `last[1] = Math.max(last[1], e)`. Return the list as `int[][]`." }
+      ]
+    },
+    {
+      "slug": "pipeline-next-spike",
+      "title": "Pipeline Next Spike",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["arrays", "sliding_window"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "Given an array `loads` of hourly CPU utilization percentages, return an array `wait` where `wait[i]` is the number of hours after hour `i` until a **strictly higher** load occurs. If no future hour exceeds `loads[i]`, set `wait[i] = 0`.",
+      "constraints": [
+        "1 <= loads.length <= 200000",
+        "0 <= loads[i] <= 1000000"
+      ],
+      "starterCode": "class Solution {\n    public int[] hoursUntilSpike(int[] loads) {\n        return new int[loads.length];\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(reader.readLine().trim());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        int[] loads = new int[n];\n        for (int i = 0; i < n; i++) {\n            loads[i] = Integer.parseInt(tokens.nextToken());\n        }\n        int[] ans = new Solution().hoursUntilSpike(loads);\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < ans.length; i++) {\n            if (i > 0) out.append(' ');\n            out.append(ans[i]);\n        }\n        System.out.println(out);\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "6\n40 42 39 45 41 46\n", "expectedOutput": "1 2 1 2 1 0", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "4\n90 80 70 60\n", "expectedOutput": "0 0 0 0", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "4\n10 20 30 40\n", "expectedOutput": "1 1 1 0", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "4\n5 5 5 6\n", "expectedOutput": "3 2 1 0", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1\n7\n", "expectedOutput": "0", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "Scanning rightward from every hour takes quadratic time on a strictly decreasing sequence. How can you keep track of unresolved earlier hours?" },
+        { "hintLevel": 2, "contentMd": "Hold indices of hours still waiting for a higher load inside a stack whose corresponding load values are monotonically non-increasing." },
+        { "hintLevel": 3, "contentMd": "When equal loads appear sequentially, should an equal load resolve an earlier waiting index when the rule requires **strictly higher** load?" },
+        { "hintLevel": 4, "contentMd": "Use an `int[]` stack (or `ArrayDeque<Integer>`) of indices. For each index `i`, while the stack is non-empty and `loads[i] > loads[stack.peek()]`, pop `prev` and assign `wait[prev] = i - prev`. Push `i`. Remaining indices default to `0`." }
+      ]
+    },
+    {
+      "slug": "quota-target-subarrays",
+      "title": "Quota Target Subarrays",
+      "difficulty": "MEDIUM",
+      "difficultyRating": 1400,
+      "topics": ["arrays", "hashmap"],
+      "timeLimitMs": 2000,
+      "memoryLimitKb": 262144,
+      "comparisonPolicy": "TRIMMED_LINES",
+      "descriptionMd": "A quota ledger records signed request-balance deltas in `deltas` (values may be positive, negative, or zero). Return the **total number of contiguous subarrays** whose elements sum to exact `target`.",
+      "constraints": [
+        "1 <= deltas.length <= 200000",
+        "-1000000 <= deltas[i] <= 1000000",
+        "-1000000000000 <= target <= 1000000000000"
+      ],
+      "starterCode": "class Solution {\n    public long countTargetSubarrays(long[] deltas, long target) {\n        return 0L;\n    }\n}\n",
+      "driverCode": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer header = new StringTokenizer(reader.readLine());\n        int n = Integer.parseInt(header.nextToken());\n        long target = Long.parseLong(header.nextToken());\n        StringTokenizer tokens = new StringTokenizer(reader.readLine());\n        long[] deltas = new long[n];\n        for (int i = 0; i < n; i++) {\n            deltas[i] = Long.parseLong(tokens.nextToken());\n        }\n        System.out.println(new Solution().countTargetSubarrays(deltas, target));\n    }\n}\n",
+      "testCases": [
+        { "visibility": "SAMPLE", "input": "5 3\n2 1 2 -1 3\n", "expectedOutput": "3", "sortOrder": 1 },
+        { "visibility": "PUBLIC", "input": "3 2\n1 1 1\n", "expectedOutput": "2", "sortOrder": 2 },
+        { "visibility": "HIDDEN", "input": "4 0\n3 -3 3 -3\n", "expectedOutput": "4", "sortOrder": 3 },
+        { "visibility": "HIDDEN", "input": "3 100\n4 5 6\n", "expectedOutput": "0", "sortOrder": 4 },
+        { "visibility": "EDGE", "input": "1 5\n5\n", "expectedOutput": "1", "sortOrder": 5 }
+      ],
+      "hints": [
+        { "hintLevel": 1, "contentMd": "How does counting subarrays differ from finding the longest subarray when the same earlier prefix sum appears multiple times?" },
+        { "hintLevel": 2, "contentMd": "Instead of storing only the earliest index of each prefix sum, store how many times each prefix sum has occurred so far." },
+        { "hintLevel": 3, "contentMd": "Use a sixty-four-bit return type because up to `N * (N + 1) / 2` subarrays can match when all deltas and the target are zero." },
+        { "hintLevel": 4, "contentMd": "Seed a `HashMap<Long, Long>` with `0L -> 1L`. Walk `deltas`, updating `prefix += d`, adding `freq.getOrDefault(prefix - target, 0L)` to `count`, and incrementing `freq[prefix]` by `1L`. Return `count`." }
+      ]
+    }
+  ]
+}
