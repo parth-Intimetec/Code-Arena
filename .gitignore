@@ -1,0 +1,66 @@
+# Local agent & machine-specific tooling (kept on disk, excluded from Git)
+AGENTS.md
+.agent/
+.agents/
+skills/
+scripts/env.ps1
+scripts/env.cmd
+scripts/mysql-local.ps1
+
+# Local portable toolchain (fallback location)
+.toolchain/
+
+# Local embedded database data
+data/
+*.mv.db
+
+# Salesforce CLI metadata (unrelated IDE files)
+.sf/
+
+# Maven build outputs
+target/
+**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.p12
+credentials.json
+.codearena/
+
+# IDE metadata
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs, media, PIDs and crash dumps
+*.log
+*.mp4
+*.pid
+logs/
+hs_err_pid*
+replay_pid*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary archives and downloads
+*.zip
+*.tar.gz
