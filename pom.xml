@@ -15,6 +15,9 @@
    <modules>
         <module>codearena-contracts</module>
         <module>codearena-domain</module>
+        <module>codearena-execution</module>
+        <module>codearena-analysis</module>
+        <module>codearena-ai</module>
     </modules>
 
     <properties>
